@@ -1,0 +1,10 @@
+{
+  "publicKey": "BHiZQShqBs6pP74old5WrII4v0Ccs09sl3zbdY621KnOdTZt2RQ2ZicES7zGkU7mc16brbVl_L6oCsdTWlMEu_c",
+  "privateJwk": {
+    "kty": "EC",
+    "x": "eJlBKGoGzqk_viiV3lasgji_QJyzT2yXfNt1jrbUqc4",
+    "y": "dTZt2RQ2ZicES7zGkU7mc16brbVl_L6oCsdTWlMEu_c",
+    "crv": "P-256",
+    "d": "WfeTGf2Q-jp2Su2mm87HBVoJQWLKdvA0aMJCGbjaAwE"
+  }
+}

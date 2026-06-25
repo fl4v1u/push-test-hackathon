@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f2e8">
+    <link rel="manifest" href="/manifest.json">
+    <title>Handy Push</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f2e8;
+        --ink: #18201f;
+        --muted: #5f6964;
+        --line: #d9d1c2;
+        --panel: #fffaf0;
+        --accent: #0f766e;
+        --accent-dark: #0b5f59;
+        --danger: #b42318;
+        --ok: #157347;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: 0;
+      }
+
+      main {
+        width: min(920px, 100%);
+        margin: 0 auto;
+        padding: 28px 16px 36px;
+      }
+
+      header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 22px 0 20px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 6vw, 4.4rem);
+        line-height: 0.95;
+        font-weight: 850;
+      }
+
+      .subtitle {
+        max-width: 520px;
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .counter {
+        min-width: 116px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        text-align: right;
+        background: rgba(255, 255, 255, 0.38);
+      }
+
+      .counter strong {
+        display: block;
+        font-size: 1.7rem;
+      }
+
+      .counter span {
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+        gap: 18px;
+        margin-top: 22px;
+      }
+
+      section,
+      aside {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 18px;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.12rem;
+      }
+
+      label {
+        display: block;
+        margin: 14px 0 7px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        color: var(--ink);
+        background: #fff;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 112px;
+        resize: vertical;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      button {
+        min-height: 44px;
+        border: 0;
+        border-radius: 8px;
+        padding: 0 16px;
+        color: #fff;
+        background: var(--accent);
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--accent-dark);
+      }
+
+      button.secondary {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: #fff;
+      }
+
+      button.secondary:hover {
+        background: #f2eadb;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.58;
+      }
+
+      .status {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--muted);
+        line-height: 1.45;
+        min-height: 48px;
+      }
+
+      .status.ok {
+        border-color: rgba(21, 115, 71, 0.38);
+        color: var(--ok);
+      }
+
+      .status.error {
+        border-color: rgba(180, 35, 24, 0.42);
+        color: var(--danger);
+      }
+
+      .steps {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .steps li {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 10px;
+        align-items: start;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .steps span {
+        display: inline-grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: #e5f2ef;
+        color: var(--accent);
+        font-weight: 900;
+      }
+
+      code {
+        padding: 2px 5px;
+        border-radius: 6px;
+        background: #efe7d7;
+        color: #27312f;
+      }
+
+      @media (max-width: 760px) {
+        header {
+          display: block;
+        }
+
+        .counter {
+          margin-top: 18px;
+          text-align: left;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .actions button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Handy Push</h1>
+          <p class="subtitle">Eine kleine Web App, die dein Handy abonniert und Push-Nachrichten direkt vom eigenen Backend sendet.</p>
+        </div>
+        <div class="counter" aria-live="polite">
+          <strong id="subscriptionCount">0</strong>
+          <span>Abos gespeichert</span>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section>
+          <h2>Nachricht senden</h2>
+
+          <label for="title">Titel</label>
+          <input id="title" value="Web App Push">
+
+          <label for="body">Text</label>
+          <textarea id="body">Es funktioniert. Diese Nachricht kam von deiner eigenen Web App.</textarea>
+
+          <label for="url">Beim Tippen öffnen</label>
+          <input id="url" value="/">
+
+          <div class="actions">
+            <button id="subscribeButton">Push aktivieren</button>
+            <button id="sendButton" class="secondary">Test senden</button>
+          </div>
+
+          <div id="status" class="status">Bereit.</div>
+        </section>
+
+        <aside>
+          <h2>So nutzt du es</h2>
+          <ol class="steps">
+            <li><span>1</span><p>Öffne diese Seite auf deinem Handy über eine HTTPS-Adresse.</p></li>
+            <li><span>2</span><p>Tippe auf <strong>Push aktivieren</strong> und erlaube Benachrichtigungen.</p></li>
+            <li><span>3</span><p>Tippe auf <strong>Test senden</strong>. Die Push-Nachricht kommt auch an, wenn die App geschlossen ist.</p></li>
+          </ol>
+          <div class="status" id="secureHint"></div>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+      const statusBox = document.querySelector("#status");
+      const secureHint = document.querySelector("#secureHint");
+      const countBox = document.querySelector("#subscriptionCount");
+      const subscribeButton = document.querySelector("#subscribeButton");
+      const sendButton = document.querySelector("#sendButton");
+
+      function setStatus(message, type = "") {
+        statusBox.textContent = message;
+        statusBox.className = `status ${type}`.trim();
+      }
+
+      function urlBase64ToUint8Array(base64String) {
+        const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+        const rawData = atob(base64);
+        return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
+      }
+
+      async function api(path, options = {}) {
+        const response = await fetch(path, {
+          headers: { "Content-Type": "application/json" },
+          ...options,
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Serverfehler");
+        }
+        return data;
+      }
+
+      async function refreshStatus() {
+        const data = await api("/api/status");
+        countBox.textContent = data.subscriptions;
+      }
+
+      async function getRegistration() {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+          throw new Error("Dieser Browser unterstuetzt Web Push nicht.");
+        }
+        return navigator.serviceWorker.register("/service-worker.js");
+      }
+
+      async function subscribe() {
+        subscribeButton.disabled = true;
+        try {
+          if (!window.isSecureContext) {
+            throw new Error("Web Push braucht HTTPS. Lokal geht es nur auf localhost.");
+          }
+
+          const permission = await Notification.requestPermission();
+          if (permission !== "granted") {
+            throw new Error("Benachrichtigungen wurden nicht erlaubt.");
+          }
+
+          const registration = await getRegistration();
+          const { publicKey } = await api("/api/vapid-public-key");
+          const subscription =
+            (await registration.pushManager.getSubscription()) ||
+            (await registration.pushManager.subscribe({
+              userVisibleOnly: true,
+              applicationServerKey: urlBase64ToUint8Array(publicKey),
+            }));
+
+          const result = await api("/api/subscribe", {
+            method: "POST",
+            body: JSON.stringify({ subscription }),
+          });
+          countBox.textContent = result.subscriptions;
+          setStatus("Push ist aktiviert. Du kannst jetzt eine Testnachricht senden.", "ok");
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          subscribeButton.disabled = false;
+        }
+      }
+
+      async function sendTest() {
+        sendButton.disabled = true;
+        try {
+          const result = await api("/api/send", {
+            method: "POST",
+            body: JSON.stringify({
+              title: document.querySelector("#title").value.trim(),
+              body: document.querySelector("#body").value.trim(),
+              url: document.querySelector("#url").value.trim(),
+            }),
+          });
+
+          await refreshStatus();
+          if (result.sent > 0) {
+            setStatus(`Gesendet: ${result.sent}. Fehler: ${result.failed}.`, "ok");
+          } else {
+            setStatus("Noch kein aktives Handy-Abo gespeichert oder Versand fehlgeschlagen.", "error");
+            console.log(result.results);
+          }
+        } catch (error) {
+          setStatus(error.message, "error");
+        } finally {
+          sendButton.disabled = false;
+        }
+      }
+
+      function renderSecureHint() {
+        if (window.isSecureContext) {
+          secureHint.textContent = "Diese Seite laeuft in einem sicheren Kontext. Push kann hier aktiviert werden.";
+          secureHint.classList.add("ok");
+          return;
+        }
+        secureHint.textContent = "Auf dem Handy funktioniert Push nur mit HTTPS. Fuer iPhone: HTTPS-Seite in Safari oeffnen, teilen, Zum Home-Bildschirm, dann die App vom Home-Bildschirm starten.";
+        secureHint.classList.add("error");
+      }
+
+      subscribeButton.addEventListener("click", subscribe);
+      sendButton.addEventListener("click", sendTest);
+      renderSecureHint();
+      refreshStatus().catch(() => {});
+    </script>
+  </body>
+</html>
